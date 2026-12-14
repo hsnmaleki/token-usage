@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - name: Test Rust workspace
+        run: cargo test --workspace --exclude token-usage-desktop
+      - name: Setup Node
+        if: matrix.os != 'ubuntu-latest'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Build frontend (needed by Tauri context)
+        if: matrix.os != 'ubuntu-latest'
+        run: npm ci && npm run build
+        working-directory: apps/desktop
+      - name: Check desktop crate
+        if: matrix.os != 'ubuntu-latest'
+        run: cargo check -p token-usage-desktop

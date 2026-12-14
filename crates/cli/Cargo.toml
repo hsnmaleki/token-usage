@@ -1,0 +1,19 @@
+[package]
+name = "token-usage-cli"
+description = "Command line scanner for Token Usage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "token-usage"
+path = "src/main.rs"
+
+[dependencies]
+token-usage-core.workspace = true
+token-usage-adapters.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+dirs.workspace = true
+chrono.workspace = true

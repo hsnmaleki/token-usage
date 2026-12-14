@@ -1,0 +1,17 @@
+[package]
+name = "token-usage-adapters"
+description = "Local log readers for coding tools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+token-usage-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+anyhow.workspace = true
+rusqlite.workspace = true
+dirs.workspace = true
+walkdir.workspace = true
